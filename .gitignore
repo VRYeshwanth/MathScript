@@ -1,0 +1,10 @@
+backend/data/
+.venv/
+__pycache__/
+node_modules/
+dist/
+.env
+
+.env
+**/.env
+backend/data/
