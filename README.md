@@ -184,6 +184,10 @@ Directory structure:
     │   │   ├── main.jsx
     │   │   └── style.css
     │   └── vite.config.js
+    ├── images/
+    │   ├── AdminPage.png
+    │   ├── DrawingPage.png
+    │   └── HomePage.png
     ├── README.md
     └── render.yaml
 ```
@@ -307,17 +311,6 @@ Analyze class distribution, writer diversity, input methods, image dimensions, r
 
 Split by `writer_id`, not randomly by image. No writer should appear in more than one partition. Check class coverage in each partition and apply augmentation only to training images to prevent data leakage.
 
-### Model experiments
-
-| Model | Purpose |
-|---|---|
-| HOG + SVM | Classical machine learning baseline |
-| Custom CNN | Deep learning baseline |
-| ResNet | Residual architecture comparison |
-| Vision Transformer | Attention-based architecture experiment, subject to dataset size |
-
-Evaluate accuracy, macro precision, macro recall, macro F1-score, per-class recall and confusion matrices. Compare performance on unseen writers, and document training configurations and limitations. No model performance results are available yet.
-
 ## Security, privacy and limitations
 
 - Keep backend credentials out of Git and frontend code.
@@ -344,6 +337,17 @@ Evaluate accuracy, macro precision, macro recall, macro F1-score, per-class reca
 - [ ] Compare various approaches
 - [ ] Integrate real-time symbol recognition
 - [ ] Publish the dataset and experimental results
+
+## Screenshots
+
+1. Home Page
+![Home Page](./images/HomePage.png)
+
+2. Drawing Page
+![Drawing Page](./images/DrawingPage.png)
+
+3. Admin Page
+![Admin Page](./images/AdminPage.png)
 
 ## Contributing
 
