@@ -16,7 +16,7 @@ The project aims to study how classical machine learning and deep learning archi
 
 **Project status:** The data collection platform is deployed on Render. Dataset collection is the current phase; model training and evaluation are planned.
 
-**Live demo:** https://mathscript-tjqj.onrender.com/
+**Live demo:** https://mathscript-201s.onrender.com/
 
 ## Objectives
 
