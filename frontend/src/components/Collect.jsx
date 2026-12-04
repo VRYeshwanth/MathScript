@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { fetchTask, registerWriter, submitDrawing } from '../api.js';
 import { getSymbolInfo } from '../symbols.js';
 import CanvasPad from './CanvasPad.jsx';
+import SymbolGlyph from './SymbolGlyph.jsx';
 
 export default function Collect({ active }) {
   const [writer, setWriter] = useState(() => localStorage.getItem('writer') || '');
@@ -220,9 +221,11 @@ export default function Collect({ active }) {
               </div>
 
               <div className="symbol-banner">
-                <div className="symbol-glyph" aria-label={`Symbol ${task.symbol}`}>
-                  {task.symbol}
-                </div>
+                <SymbolGlyph
+                  symbol={task.symbol}
+                  className="symbol-glyph"
+                  ariaLabel={`Symbol ${task.symbol}`}
+                />
                 <div className="symbol-details">
                   <span className="pill">{symbolInfo.category}</span>
                   <span className="symbol-name">{symbolInfo.name}</span>

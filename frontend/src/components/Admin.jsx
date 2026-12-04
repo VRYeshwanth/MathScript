@@ -8,6 +8,7 @@ import {
 } from '../api.js';
 import { getSymbolInfo } from '../symbols.js';
 import Preview from './Preview.jsx';
+import SymbolGlyph from './SymbolGlyph.jsx';
 
 const PAGE_SIZE = 100;
 const STATUSES = ['pending', 'approved', 'rejected'];
@@ -530,7 +531,11 @@ export default function Admin() {
                     onClick={() => setFilterText(isSelected ? '' : item.symbol)}
                   >
                     <div className="class-card-head">
-                      <span className="class-card-sym">{item.symbol}</span>
+                      <SymbolGlyph
+                        symbol={item.symbol}
+                        className="class-card-sym"
+                        ariaLabel={info.name}
+                      />
                       <div className="class-card-title">
                         <span className="class-card-name">{info.name}</span>
                         <span className="class-card-total">{total.toLocaleString()} total</span>

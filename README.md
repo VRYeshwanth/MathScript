@@ -185,7 +185,8 @@ Directory structure:
     │   │   │   ├── Admin.jsx
     │   │   │   ├── CanvasPad.jsx
     │   │   │   ├── Collect.jsx
-    │   │   │   └── Preview.jsx
+    │   │   │   ├── Preview.jsx
+    │   │   │   └── SymbolGlyph.jsx
     │   │   ├── api.js
     │   │   ├── App.jsx
     │   │   ├── main.jsx
