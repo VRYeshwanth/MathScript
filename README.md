@@ -31,21 +31,21 @@ The project aims to study how classical machine learning and deep learning archi
 
 ### Contributor platform
 
-- Interactive drawing canvas with mouse and touch support.
-- Symbol names displayed alongside the target glyph to reduce ambiguity.
+- Interactive drawing canvas with mouse, touch and pen support, plus toggleable centering guides.
+- Symbol names and categories displayed alongside the target glyph to reduce ambiguity.
 - Automatic server-side labelling using assigned drawing tasks.
-- Anonymous contributor identifiers retained in browser local storage.
+- Anonymous contributor identifiers retained in browser local storage with one-click copy.
 - Balanced symbol assignment based on personal and global contribution counts.
-- Clear, skip and submit controls.
+- Undo, clear, skip and submit controls.
 - Blank-image, duplicate-image and upload validation.
 - Contributor consent before registration.
 
 ### Administration
 
 - Shared-key protected administration dashboard.
-- Class-wise counts of pending, approved and rejected samples.
-- Image inspection, approval and rejection.
-- Contributor deletion by writer ID.
+- Summary totals and class-wise counts of pending, approved and rejected samples.
+- Image inspection with zoom preview, quick filtering, approval and rejection.
+- Contributor deletion by writer ID from sample cards or the management dialog.
 - ZIP export of approved samples with metadata and class mapping.
 
 ### Infrastructure
@@ -181,8 +181,16 @@ Directory structure:
     │   ├── package-lock.json
     │   ├── package.json
     │   ├── src/
+    │   │   ├── components/
+    │   │   │   ├── Admin.jsx
+    │   │   │   ├── CanvasPad.jsx
+    │   │   │   ├── Collect.jsx
+    │   │   │   └── Preview.jsx
+    │   │   ├── api.js
+    │   │   ├── App.jsx
     │   │   ├── main.jsx
-    │   │   └── style.css
+    │   │   ├── style.css
+    │   │   └── symbols.js
     │   └── vite.config.js
     ├── images/
     │   ├── AdminPage.png
@@ -300,16 +308,6 @@ python backend/preprocess.py extracted_dataset processed_dataset
 ```
 
 The preprocessing script converts images to grayscale, inverts the white background to black, crops the symbol bounding box, resizes it proportionally to fit within 56 × 56 pixels and centers it on a 64 × 64 canvas. It preserves the dataset directory layout and copies the metadata and class mapping files.
-
-## Machine learning methodology (planned)
-
-### Exploratory data analysis
-
-Analyze class distribution, writer diversity, input methods, image dimensions, review outcomes and visually ambiguous classes.
-
-### Train, validation and test split
-
-Split by `writer_id`, not randomly by image. No writer should appear in more than one partition. Check class coverage in each partition and apply augmentation only to training images to prevent data leakage.
 
 ## Security, privacy and limitations
 
